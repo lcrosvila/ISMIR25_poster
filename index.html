@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" con        .methodology {
+            background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+            border-left: 5px solid #9c27b0;
+            grid-column: span 1;
+        }
+        
+        .results {
+            background: linear-gradient(135deg, #e8f5e8, #c8e6c9);
+            border-left: 5px solid #4caf50;
+            grid-column: span 1;
+        }
+        
+        .conclusion {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            border-left: 5px solid #ff9800;
+            grid-column: span 1;
+        }e-width, initial-scale=1.0">
+    <title>The AI Music Arms Race: On the Detection of AI-Generated Music</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .poster {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto auto auto 1fr auto;
+            gap: 20px;
+            padding: 30px;
+            min-height: 1000px;
+        }
+        
+        .header {
+            grid-column: 1 / -1;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+        
+        .header h1 {
+            font-size: 2.2em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .authors {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+        
+        .affiliation {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+            height: fit-content;
+            grid-column: span 1;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 5px;
+        }
+        
+        .section p, .section li {
+            font-size: 0.95em;
+            line-height: 1.5;
+            margin-bottom: 8px;
+            text-align: justify;
+        }
+        
+        .section ul {
+            padding-left: 20px;
+        }
+        
+        .abstract {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            border-left: 5px solid #2196f3;
+        }
+        
+        .methodology {
+            background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+            border-left: 5px solid #9c27b0;
+            grid-column: span 1;
+        }
+        
+        .results {
+            background: linear-gradient(135deg, #e8f5e8, #c8e6c9);
+            border-left: 5px solid #4caf50;
+            grid-column: span 1;
+        }
+        
+        .conclusion {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            border-left: 5px solid #ff9800;
+            grid-column: span 1;
+        }
+        
+        .dataset {
+            background: linear-gradient(135deg, #fce4ec, #f8bbd9);
+            border-left: 5px solid #e91e63;
+            grid-column: span 1;
+        }
+        
+        .audio-analysis {
+            background: linear-gradient(135deg, #e0f2f1, #b2dfdb);
+            border-left: 5px solid #009688;
+            grid-column: span 1;
+        }
+        
+        .key-contributions {
+            background: linear-gradient(135deg, #f1f8e9, #dcedc8);
+            border-left: 5px solid #8bc34a;
+            grid-column: 1 / -1;
+        }
+        
+        .figure {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            margin: 15px 0;
+        }
+        
+        .figure-caption {
+            font-style: italic;
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 10px;
+        }
+        
+        .performance-table {
+            width: 100%;
+            margin: 10px 0;
+            border-collapse: collapse;
+            font-size: 0.8em;
+        }
+        
+        .performance-table th, .performance-table td {
+            border: 1px solid #ddd;
+            padding: 6px;
+            text-align: center;
+        }
+        
+        .performance-table th {
+            background-color: #667eea;
+            color: white;
+        }
+        
+        .performance-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .footer {
+            grid-column: 1 / -1;
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .contact {
+            font-size: 1.1em;
+        }
+        
+        .qr-placeholder {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8em;
+            color: #666;
+        }
+        
+        .highlight {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        
+        .key-finding {
+            background: linear-gradient(135deg, #d4f1f4, #a8e6cf);
+            border-left: 4px solid #00b894;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        
+        .stat-box {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            border: 1px solid #dee2e6;
+        }
+        
+        .stat-number {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .vulnerability {
+            background: linear-gradient(135deg, #ffebee, #ffcdd2);
+            border-left: 4px solid #f44336;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        @media (max-width: 1200px) {
+            .poster {
+                grid-template-columns: 1fr 1fr;
+                max-width: 100%;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+        }
+        
+        @media (max-width: 800px) {
+            .poster {
+                grid-template-columns: 1fr;
+                max-width: 100%;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .authors {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="poster">
+        <div class="header">
+            <h1>The AI Music Arms Race: On the Detection of AI-Generated Music</h1>
+            <div class="authors">Laura Cros Vila, Bob L.T. Sturm, Luca Casini, and David Dalmazzo</div>
+            <div class="affiliation">KTH Royal Institute of Technology, Sweden</div>
+        </div>
+        
+        <div class="section abstract">
+            <h2>Abstract</h2>
+            <p>Several companies now offer platforms for users to create music at unprecedented scales by textual prompting. As the quality of this music rises, concern grows about how to differentiate AI-generated music from human-made music, with implications for content identification, copyright enforcement, and music recommendation systems.</p>
+            
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-number">30,000</div>
+                    <div>Total Tracks</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">1,770h</div>
+                    <div>Audio Duration</div>
+                </div>
+            </div>
+            
+            <p><strong>Dataset:</strong> 10,000 tracks from Million Song Dataset (MSD) + 20,000 tracks from <em>Suno</em> and <em>Udio</em> AI music platforms.</p>
+        </div>
+        
+        <div class="section">
+            <h2>Research Motivation</h2>
+            <p><strong>The Challenge:</strong> AI music platforms like <em>Suno</em> and <em>Udio</em> are producing high-quality music at unprecedented scales, raising concerns about:</p>
+            <ul>
+                <li>Content identification and copyright enforcement</li>
+                <li>Transparency in music recommendation systems</li>
+                <li>Human-AI competition in the music industry</li>
+                <li>Platform catalog integrity</li>
+            </ul>
+            
+            <div class="highlight">
+                <strong>Industry Impact:</strong> 89% of musicians demand clear AI music identification (GEMA/SACEM 2024 study)
+            </div>
+            
+            <p><strong>Research Question:</strong> How effectively can we detect AI-generated music, and what are the limitations and vulnerabilities of current detection methods?</p>
+        </div>
+        
+        <div class="section dataset">
+            <h2>Dataset Construction</h2>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-number">10,000</div>
+                    <div><em>Suno</em> tracks</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">10,000</div>
+                    <div><em>Udio</em> tracks</div>
+                </div>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-number">10,000</div>
+                    <div>MSD tracks</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">60s+</div>
+                    <div>Min duration</div>
+                </div>
+            </div>
+            
+            <p><strong>Data Collection:</strong></p>
+            <ul>
+                <li><em>Suno</em>: "New Songs" playlist (May-Oct 2024)</li>
+                <li><em>Udio</em>: Popular tracks via search functionality</li>
+                <li><em>MSD</em>: Random selection from YouTube URLs</li>
+            </ul>
+            
+            <p><strong>Feature Extraction:</strong></p>
+            <ul>
+                <li>Essentia music descriptors (spectral, rhythm, harmony)</li>
+                <li>CLAP embeddings (512-dimensional vectors)</li>
+            </ul>
+        </div>
+        
+        <div class="section methodology">
+            <h2>Methodology</h2>
+            <p><strong>Detection Approach:</strong></p>
+            <ul>
+                <li>Hierarchical classification using Local Classifier per Node (LCN)</li>
+                <li>Parent level: AI vs. non-AI music</li>
+                <li>Child level: <em>Suno</em> vs. <em>Udio</em> vs. <em>MSD</em></li>
+            </ul>
+            
+            <p><strong>Classifiers Tested:</strong></p>
+            <ul>
+                <li>Support Vector Machines (SVM)</li>
+                <li>Random Forest (RF)</li>
+                <li>K-Nearest Neighbors (5-NN)</li>
+            </ul>
+            
+            <div class="figure">
+                <img src="figs/umap_plot.jpg" alt="UMAP Visualization" style="width: 100%; height: auto; max-height: 350px; object-fit: contain;">
+                <div class="figure-caption">Figure: 2D UMAP projection of CLAP audio embeddings (Suno: blue, Udio: red, MSD: green)</div>
+            </div>
+            
+            <p><strong>Baseline Comparisons:</strong></p>
+            <ul>
+                <li>IRCAM Amplify AI Music Detector (commercial)</li>
+                <li>SpecTTTra (open-source, Rahman et al.)</li>
+            </ul>
+        </div>
+        
+        <div class="section audio-analysis">
+            <h2>Audio Analysis Insights</h2>
+            <p><strong>Key Differences Found:</strong></p>
+            <ul>
+                <li><strong>Spectral Centroid:</strong> <em>Suno</em> has lower values (1091±386 Hz) suggesting reduced high-frequency content, while <em>Udio</em> (1366±457 Hz) aligns closer to MSD (1501±632 Hz)</li>
+                <li><strong>Duration Constraints:</strong> AI platforms show tight constraints (<em>Suno</em>: 180±59s, <em>Udio</em>: 197±88s) vs. MSD's broader spread (260±147s)</li>
+                <li><strong>Tempo:</strong> All sources show bimodal BPM patterns (peaks ~100 and ~130 BPM)</li>
+            </ul>
+            <p><strong>Most Discriminative Features (Random Forest Analysis):</strong></p>
+            <ul>
+                <li><strong>Mel bands skewness std:</strong> MSD (2.4±13.4), <em>Suno</em> (16.0±11.8), <em>Udio</em> (2.3±1.1)</li>
+                <li><strong>Bark bands kurtosis:</strong> <em>Suno</em> shows higher mean (210.37±353.95) and greater variability (1507.70±1304.25) suggesting more extreme spectral peaks and dynamic frequency content</li>
+            </ul>
+            <div class="figure">
+                <img src="figs/feature_distributions.jpg" alt="Feature Distributions" style="width: 100%; height: auto; max-height: 400px; object-fit: contain;">
+                <div class="figure-caption">Figure: Distributions of selected Essentia descriptors across sources</div>
+            </div>
+            
+            <p><strong>Technical Artifacts:</strong></p>
+            <ul>
+                <li><em>Suno</em>: 192 kbps, potential upsampling from 24 kHz</li>
+                <li><em>Udio</em>: 320 kbps, higher fidelity output</li>
+                <li>MSD: Variable bit rates (140.9±43.5 kbps)</li>
+            </ul>
+        </div>
+        
+        <div class="section results">
+            <h2>Detection Results</h2>
+            <div class="key-finding">
+                Key Finding: Simple CLAP + SVM achieves performance comparable to state-of-the-art commercial systems
+            </div>
+            
+            <table class="performance-table">
+                <tr>
+                    <th>Classifier</th>
+                    <th>Class</th>
+                    <th>Precision</th>
+                    <th>Recall</th>
+                    <th>F1-Score</th>
+                </tr>
+                <tr>
+                    <td>SVM</td>
+                    <td>AI</td>
+                    <td>0.958</td>
+                    <td>0.980</td>
+                    <td>0.969</td>
+                </tr>
+                <tr>
+                    <td>SVM</td>
+                    <td>non-AI</td>
+                    <td>0.958</td>
+                    <td>0.913</td>
+                    <td>0.935</td>
+                </tr>
+                <tr>
+                    <td>Random Forest</td>
+                    <td>AI</td>
+                    <td>0.925</td>
+                    <td>0.980</td>
+                    <td>0.951</td>
+                </tr>
+                <tr>
+                    <td>Random Forest</td>
+                    <td>non-AI</td>
+                    <td>0.955</td>
+                    <td>0.840</td>
+                    <td>0.894</td>
+                </tr>
+                <tr>
+                    <td>5-NN</td>
+                    <td>AI</td>
+                    <td>0.916</td>
+                    <td>0.983</td>
+                    <td>0.949</td>
+                </tr>
+                <tr>
+                    <td>5-NN</td>
+                    <td>non-AI</td>
+                    <td>0.961</td>
+                    <td>0.820</td>
+                    <td>0.885</td>
+                </tr>
+                <tr style="background-color: #e8f5e8;">
+                    <td><strong>IRCAM Amplify</strong></td>
+                    <td>AI</td>
+                    <td><strong>0.977</strong></td>
+                    <td><strong>1.000</strong></td>
+                    <td><strong>0.988</strong></td>
+                </tr>
+                <tr style="background-color: #e8f5e8;">
+                    <td><strong>IRCAM Amplify</strong></td>
+                    <td>non-AI</td>
+                    <td><strong>1.000</strong></td>
+                    <td><strong>0.953</strong></td>
+                    <td><strong>0.976</strong></td>
+                </tr>
+                <tr style="background-color: #ffebee;">
+                    <td>SpecTTTra</td>
+                    <td>AI</td>
+                    <td>0.918</td>
+                    <td>0.600</td>
+                    <td>0.726</td>
+                </tr>
+                <tr style="background-color: #ffebee;">
+                    <td>SpecTTTra</td>
+                    <td>non-AI</td>
+                    <td>0.528</td>
+                    <td>0.893</td>
+                    <td>0.663</td>
+                </tr>
+            </table>
+            
+            <p><strong>Cross-Platform Analysis:</strong></p>
+            <ul>
+                <li><em>Udio</em> → <em>Suno</em>: F1 = 0.972 (good generalization)</li>
+                <li><em>Suno</em> → <em>Udio</em>: F1 = 0.629 (poor generalization)</li>
+                <li>Asymmetric generalization suggests different audio characteristics</li>
+            </ul>
+            
+            <div class="highlight">
+                <strong>Out-of-Sample Test (<em>Boomy</em>):</strong> All detectors perform poorly (6-24% detection rate), highlighting generalization challenges
+            </div>
+        </div>
+        
+        <div class="section conclusion">
+            <h2>Detection Vulnerabilities</h2>
+            <div class="vulnerability">
+                <strong>Critical Vulnerability:</strong> Simple audio transformations can fool detection systems
+            </div>
+            
+            <p><strong>Frequency Band Dependencies:</strong></p>
+            <ul>
+                <li>Low-pass filtering <1 kHz: All detectors miss AI music</li>
+                <li>High-pass filtering >8 kHz: False positives on human music</li>
+                <li>Detectors rely on features in [0-12] kHz range</li>
+            </ul>
+            
+            <div class="figure">
+                <img src="figs/all_low_high_pass_f1.jpg" alt="Filtering Effects on F1-Score" style="width: 100%; height: auto; max-height: 300px; object-fit: contain;">
+                <div class="figure-caption">Figure: Impact of low-pass (left) and high-pass (right) filtering on F1-score performance</div>
+            </div>
+            
+            <div class="vulnerability">
+                <strong>Sampling Rate Vulnerability:</strong> IRCAM Amplify fails when audio is resampled to 22.05 kHz
+            </div>
+            
+            <p><strong>Implications:</strong></p>
+            <ul>
+                <li>Detectors may exploit technical artifacts, not musical content</li>
+                <li>Easy evasion through simple audio processing</li>
+                <li>Questions about long-term reliability</li>
+            </ul>
+        </div>
+        
+        <div class="section key-contributions">
+            <h2>Key Contributions</h2>
+            <ul>
+                <li><strong>Novel Dataset:</strong> 20,000 "in-the-wild" AI-generated tracks from <em>Suno</em> and <em>Udio</em></li>
+                <li><strong>Comparative Analysis:</strong> Simple methods match commercial system performance</li>
+                <li><strong>Vulnerability Discovery:</strong> Detection systems easily fooled by basic audio transformations</li>
+                <li><strong>Cross-Platform Insights:</strong> Poor generalization across different AI music platforms</li>
+            </ul>
+            
+            <div class="key-finding">
+                The "AI Music Arms Race": As AI music systems evolve, detection methods must continuously adapt
+            </div>
+            
+            <p><strong>Future Research Directions:</strong></p>
+            <ul>
+                <li>Musical structure analysis beyond audio artifacts</li>
+                <li>Robustness testing with more platforms and transformations</li>
+                <li>Philosophical questions about "AI music" definition</li>
+                <li>Ethical implications of detection accuracy trade-offs</li>
+            </ul>
+        </div>
+        
+        <div class="footer">
+            <div class="contact">
+                <strong>Contact:</strong> lcrosvil@kth.se<br>
+                <strong>Funding:</strong> ERC Grant MUSAiC No. 864189
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; margin-right: 20px;">
+                <div style="font-size: 0.95em; font-weight: bold; margin-bottom: 5px;">Code</div>
+                <div class="qr-placeholder">
+                    <img src="figs/code_qr.png" alt="QR Code to Code" style="width:80px; height:80px; border-radius:5px; background:white; object-fit:contain;">
+                </div>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div style="font-size: 0.95em; font-weight: bold; margin-bottom: 5px;">Article</div>
+                <div class="qr-placeholder">
+                    <img src="figs/tismir_article_qr.png" alt="QR Code to Paper" style="width:80px; height:80px; border-radius:5px; background:white; object-fit:contain;">
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
